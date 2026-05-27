@@ -1,0 +1,20 @@
+-- CREATE STAGING TABLE FOR RAW CRM DATA
+CREATE TABLE raw_crm_leads (
+    lead_id VARCHAR(50),
+    customer_name VARCHAR(100),
+    contact_email VARCHAR(100),
+    country_location VARCHAR(100),
+    lead_source VARCHAR(50),
+    allocated_agent VARCHAR(100),
+    deal_stage VARCHAR(50),
+    raw_revenue_value VARCHAR(50),
+    created_timestamp VARCHAR(50)
+);
+
+-- INSERT MESSY MOCK DATA FOR DEMONSTRATION
+INSERT INTO raw_crm_leads VALUES 
+('lead_9921', 'yoeli guest house ', 'INFO@YOELI.CO.KE', 'KE', '  ', 'Benard Njuguna', 'Closed Won', '$12,500', '2026-01-15 10:30:00'),
+('LEAD_9921', 'Yoeli Guest House', 'info@yoeli.co.ke', 'KENYA', 'Cold Call', 'Benard Njuguna', 'Closed Won', '$12,500', '2026-01-15 10:30:00'), -- Duplicate entry
+('lead_4412', 'sockio corp', 'sales_dept@sockio.com', 'USA', 'Inbound', 'Alice Kamau', 'Closed Won', '$45,000', '2026-02-11 14:15:22'),
+('lead_1102', 'techlinehub tech', 'bad_email_record', 'US', 'Partner', 'Benard Njuguna', 'Lead Ingested', ' ', '2026-03-01 09:00:00'), -- Corrupt email & empty revenue
+('lead_5561', 'apex logistics', 'procurement@apex.com', 'United States', 'Webinar', 'Alice Kamau', 'Closed Won', '$22,350', '2026-03-12 16:45:10');
